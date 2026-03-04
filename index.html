@@ -3,106 +3,157 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DentiCell — 치과보존과 전문의가 설계한 초소형 구강케어</title>
+<title>MannerCell — 치과의사가 설계한 구강케어</title>
 <style>
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css');
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 ::selection{background:rgba(0,212,170,0.3);color:#fff}
-body{background:#08080A;color:#fff;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;overflow-x:hidden}
+body{background:#08080A;color:#fff;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+:root{
+  --mint:#00D4AA;
+  --mint-light:#00E4BB;
+  --mint-dim:rgba(0,212,170,.08);
+  --bg:#08080A;
+  --surface:#0D0D10;
+  --text-1:rgba(255,255,255,.93);
+  --text-2:rgba(255,255,255,.35);
+  --text-3:rgba(255,255,255,.15);
+  --line:rgba(255,255,255,.05);
+}
+
 @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 @keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
 .fade-in{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
 .fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* NAV */
+.site-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:20px 48px;background:rgba(8,8,10,.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+.nav-logo{font-size:18px;font-weight:700;letter-spacing:-.5px;color:var(--text-1);text-decoration:none}
+.nav-links{display:flex;gap:32px;align-items:center}
 .nav-link{font-size:13px;color:rgba(255,255,255,.4);cursor:pointer;text-decoration:none;transition:color .2s}
 .nav-link:hover{color:rgba(255,255,255,.8)}
-.nav-cta{padding:8px 20px;border:1px solid rgba(0,212,170,.3);border-radius:100px;font-size:13px;color:#00D4AA;text-decoration:none;transition:all .2s;white-space:nowrap}
+.nav-cta{padding:8px 20px;border:1px solid rgba(0,212,170,.3);border-radius:100px;font-size:13px;color:var(--mint);text-decoration:none;transition:all .2s;white-space:nowrap}
 .nav-cta:hover{background:rgba(0,212,170,.1)}
-.btn-primary{padding:14px 36px;background:#00D4AA;border-radius:100px;font-size:15px;font-weight:600;color:#08080A;text-decoration:none;display:inline-block;transition:transform .2s,box-shadow .2s;border:none;cursor:pointer;font-family:inherit}
+
+/* BUTTONS */
+.btn-primary{padding:14px 36px;background:var(--mint);border-radius:100px;font-size:15px;font-weight:600;color:#08080A;text-decoration:none;display:inline-block;transition:transform .2s,box-shadow .2s;border:none;cursor:pointer;font-family:inherit}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,212,170,.25)}
 .btn-secondary{padding:14px 36px;background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:100px;font-size:15px;font-weight:500;color:rgba(255,255,255,.6);text-decoration:none;display:inline-block;transition:all .2s}
 .btn-secondary:hover{border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.85)}
+
+/* COMMONS */
 .section-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent)}
-.section-label{font-size:14px;color:#00D4AA;font-weight:500;letter-spacing:2px;margin-bottom:24px}
+.section-label{font-size:14px;color:var(--mint);font-weight:500;letter-spacing:2px;margin-bottom:24px}
+.section-pad{padding:160px 48px}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.hero-inner{max-width:1000px;margin:0 auto;padding:140px 48px 60px;position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;background:var(--mint-dim);border:1px solid rgba(0,212,170,.12);border-radius:100px;margin-bottom:36px;animation:fadeUp .8s ease-out .2s both}
+.hero-badge-dot{width:5px;height:5px;border-radius:50%;background:var(--mint);animation:pulse 2s infinite}
+.hero-badge span{font-size:13px;color:var(--mint);font-weight:500}
+.hero-title{font-size:clamp(40px,7vw,80px);font-weight:800;line-height:1.05;letter-spacing:-3px;margin:0 0 28px;animation:fadeUp .8s ease-out .4s both}
+.hero-sub{font-size:clamp(15px,2.5vw,18px);line-height:1.8;color:var(--text-2);max-width:420px;margin:0 0 48px;font-weight:400;animation:fadeUp .8s ease-out .6s both}
+.hero-buttons{display:flex;gap:14px;animation:fadeUp .8s ease-out .8s both}
+
+.stats-row{border-top:1px solid var(--line);max-width:1000px;margin:0 auto;padding:48px;display:flex;width:100%;animation:fadeUp .8s ease-out 1s both}
+.stat-item{flex:1;text-align:center}
+.stat-item+.stat-item{border-left:1px solid var(--line)}
+.stat-val{font-size:clamp(26px,4vw,34px);font-weight:700;letter-spacing:-1.5px;margin-bottom:6px}
+.stat-desc{font-size:13px;color:rgba(255,255,255,.3)}
+
+/* PROBLEM */
+.problem-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(255,255,255,.04);border-radius:16px;overflow:hidden}
+.problem-card{padding:48px 36px;background:var(--surface)}
+.problem-num{font-size:36px;font-weight:700;letter-spacing:-1px;color:var(--text-3);margin-bottom:20px}
+.problem-title{font-size:16px;font-weight:600;color:var(--text-1);margin-bottom:12px}
+.problem-text{font-size:14px;color:var(--text-2);line-height:1.7}
+
+/* PRODUCTS */
+.products-header{margin-bottom:80px}
+.product-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.product-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:44px 36px;display:flex;flex-direction:column;transition:border-color .3s}
+.product-card:hover{border-color:rgba(0,212,170,.15)}
+.product-visual{width:100%;height:180px;border-radius:14px;margin-bottom:32px;display:flex;align-items:center;justify-content:center}
+.product-visual-label{font-size:12px;font-weight:500;color:rgba(255,255,255,.2);letter-spacing:1px;text-transform:uppercase}
+.pv-1{background:linear-gradient(145deg,rgba(0,212,170,.03) 0%,rgba(0,212,170,.08) 100%);border:1px solid rgba(0,212,170,.06)}
+.pv-2{background:linear-gradient(145deg,rgba(100,140,255,.03) 0%,rgba(100,140,255,.08) 100%);border:1px solid rgba(100,140,255,.06)}
+.pv-3{background:linear-gradient(145deg,rgba(255,180,100,.03) 0%,rgba(255,180,100,.08) 100%);border:1px solid rgba(255,180,100,.06)}
+.product-tag{font-size:12px;font-weight:600;letter-spacing:1px;margin-bottom:12px}
+.pt-1{color:var(--mint)}
+.pt-2{color:#648CFF}
+.pt-3{color:#FFB464}
+.product-name{font-size:22px;font-weight:700;color:var(--text-1);margin-bottom:6px;letter-spacing:-.5px}
+.product-oneliner{font-size:14px;color:var(--text-2);margin-bottom:24px;line-height:1.6}
+.product-specs{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.product-specs li{font-size:13px;color:rgba(255,255,255,.4);line-height:1.6;padding-left:16px;position:relative}
+.product-specs li::before{content:'';position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.15)}
+
+/* BOX */
+.box-bar{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.box-cell{padding:36px 32px;text-align:center}
+.box-cell+.box-cell{border-left:1px solid var(--line)}
+.box-cell-name{font-size:15px;font-weight:700;color:var(--text-1);margin-bottom:4px}
+.box-cell-qty{font-size:13px;color:var(--mint);font-weight:600;margin-bottom:8px}
+.box-cell-desc{font-size:12px;color:var(--text-2);line-height:1.6}
+
+/* TECH */
+.tech-row{display:flex;align-items:flex-start;gap:48px;padding:40px 0;border-bottom:1px solid var(--line)}
+.tech-label{min-width:200px}
+.tech-name{font-size:20px;font-weight:700;color:var(--text-1);margin-bottom:4px}
+.tech-en{font-size:12px;color:var(--text-3)}
+.tech-desc{font-size:15px;color:rgba(255,255,255,.4);line-height:1.8}
+
+/* TEAM */
+.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.team-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:44px 40px}
+.team-role{font-size:12px;color:var(--mint);font-weight:500;margin-bottom:16px;letter-spacing:1px}
+.team-name{font-size:24px;font-weight:700;color:var(--text-1);margin-bottom:8px}
+.team-title{font-size:14px;color:rgba(255,255,255,.3);margin-bottom:24px}
+.team-divider{width:32px;height:1px;background:rgba(255,255,255,.1);margin-bottom:24px}
+.team-desc{font-size:14px;color:rgba(255,255,255,.4);line-height:1.8}
+
+/* CTA */
+.register-form{display:flex;gap:10px;justify-content:center}
 input[type="email"]{width:320px;max-width:100%;padding:16px 24px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:100px;color:#fff;font-size:15px;outline:none;transition:border-color .2s;font-family:inherit}
 input[type="email"]:focus{border-color:rgba(0,212,170,.3)}
 input[type="email"]::placeholder{color:rgba(255,255,255,.2)}
 
-/* --- NAV --- */
-.site-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:20px 48px;background:rgba(8,8,10,.8);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.04)}
-.nav-links{display:flex;gap:32px;align-items:center}
+/* FOOTER */
+.site-footer{border-top:1px solid var(--line);padding:40px 48px;display:flex;justify-content:space-between;align-items:center;max-width:1000px;margin:0 auto}
 
-/* --- HERO --- */
-.hero-inner{max-width:1000px;margin:0 auto;padding:140px 48px 60px;position:relative}
-.hero-buttons{display:flex;gap:14px;animation:fadeUp .8s ease-out .8s both}
-.stats-row{border-top:1px solid rgba(255,255,255,.05);max-width:1000px;margin:0 auto;padding:48px;display:flex;width:100%;animation:fadeUp .8s ease-out 1s both}
-.stat-item{flex:1;text-align:center}
-.stat-item+.stat-item{border-left:1px solid rgba(255,255,255,.05)}
-
-/* --- GRIDS --- */
-.problem-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(255,255,255,.04);border-radius:16px;overflow:hidden}
-.problem-card{padding:48px 36px;background:#0D0D10}
-.solution-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:80px}
-.solution-card{background:linear-gradient(145deg,#111118 0%,#0D0D12 100%);border:1px solid rgba(255,255,255,.05);border-radius:20px;padding:48px 40px;min-height:360px;display:flex;flex-direction:column}
-.tech-row{display:flex;align-items:flex-start;gap:48px;padding:40px 0;border-bottom:1px solid rgba(255,255,255,.05)}
-.tech-label{min-width:200px}
-.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.team-card{background:#0D0D10;border:1px solid rgba(255,255,255,.05);border-radius:20px;padding:44px 40px}
-
-/* --- REGISTER --- */
-.register-form{display:flex;gap:10px;justify-content:center}
-
-/* --- FOOTER --- */
-.site-footer{border-top:1px solid rgba(255,255,255,.04);padding:40px 48px;display:flex;justify-content:space-between;align-items:center;max-width:1000px;margin:0 auto}
-
-/* ===================== MOBILE ===================== */
-@media (max-width: 768px) {
-  /* Nav */
+/* MOBILE */
+@media(max-width:768px){
   .site-nav{padding:16px 20px}
   .nav-links{gap:16px}
   .nav-links .nav-link{font-size:12px}
   .nav-cta{padding:6px 14px;font-size:12px}
-
-  /* Hero */
   .hero-inner{padding:110px 24px 40px}
   .hero-buttons{flex-direction:column;align-items:stretch;gap:10px}
-  .hero-buttons .btn-primary,
-  .hero-buttons .btn-secondary{text-align:center;padding:14px 24px}
-
-  /* Stats */
+  .hero-buttons .btn-primary,.hero-buttons .btn-secondary{text-align:center;padding:14px 24px}
   .stats-row{padding:32px 24px;flex-direction:column;gap:24px}
-  .stat-item+.stat-item{border-left:none;border-top:1px solid rgba(255,255,255,.05);padding-top:24px}
-
-  /* Sections padding */
+  .stat-item+.stat-item{border-left:none;border-top:1px solid var(--line);padding-top:24px}
   .section-pad{padding:80px 24px !important}
-
-  /* Problem 3-col → 1-col */
   .problem-grid{grid-template-columns:1fr}
   .problem-card{padding:32px 24px}
-
-  /* Solution 2-col → 1-col */
-  .solution-grid{grid-template-columns:1fr;gap:16px;margin-bottom:48px}
-  .solution-card{padding:32px 24px;min-height:auto}
-
-  /* Tech rows */
+  .product-grid{grid-template-columns:1fr}
+  .product-card{padding:32px 24px}
+  .box-bar{grid-template-columns:1fr}
+  .box-cell+.box-cell{border-left:none;border-top:1px solid var(--line)}
   .tech-row{flex-direction:column;gap:12px;padding:28px 0}
   .tech-label{min-width:auto}
-
-  /* Team 2-col → 1-col */
   .team-grid{grid-template-columns:1fr;gap:16px}
   .team-card{padding:32px 24px}
-
-  /* Register */
   .register-form{flex-direction:column;align-items:stretch}
   .register-form input[type="email"]{width:100%}
   .register-form .btn-primary{text-align:center}
-
-  /* Footer */
   .site-footer{flex-direction:column;gap:12px;padding:32px 24px;text-align:center}
 }
-
-@media (max-width: 480px) {
+@media(max-width:480px){
   .nav-links .nav-link{display:none}
   .hero-inner{padding:100px 20px 32px}
   .section-pad{padding:64px 20px !important}
@@ -115,9 +166,9 @@ input[type="email"]::placeholder{color:rgba(255,255,255,.2)}
 
 <!-- NAV -->
 <nav class="site-nav">
-  <div style="font-size:18px;font-weight:700;letter-spacing:-.5px">DentiCell</div>
+  <a href="#" class="nav-logo">MannerCell</a>
   <div class="nav-links">
-    <a href="#product" class="nav-link">제품</a>
+    <a href="#products" class="nav-link">제품</a>
     <a href="#tech" class="nav-link">기술</a>
     <a href="#team" class="nav-link">팀</a>
     <a href="#register" class="nav-cta">사전 등록</a>
@@ -125,267 +176,278 @@ input[type="email"]::placeholder{color:rgba(255,255,255,.2)}
 </nav>
 
 <!-- HERO -->
-<section style="min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden">
+<section class="hero">
   <div style="position:absolute;top:-30%;right:-15%;width:70%;height:70%;background:radial-gradient(ellipse,rgba(0,212,170,.04) 0%,transparent 65%);pointer-events:none"></div>
   <div class="hero-inner">
-    <!-- Badge -->
-    <div style="display:inline-flex;align-items:center;gap:8px;padding:6px 16px;background:rgba(0,212,170,.06);border:1px solid rgba(0,212,170,.12);border-radius:100px;margin-bottom:36px;animation:fadeUp .8s ease-out .2s both">
-      <div style="width:5px;height:5px;border-radius:50%;background:#00D4AA;animation:pulse 2s infinite"></div>
-      <span style="font-size:13px;color:#00D4AA;font-weight:500">치과의사 중 상위 8%, 치과보존과 전문의가 설계</span>
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      <span>Dental-Driven Oral Care Brand</span>
     </div>
-
-    <h1 style="font-size:clamp(40px,7vw,80px);font-weight:800;line-height:1.05;letter-spacing:-3px;margin:0 0 28px;animation:fadeUp .8s ease-out .4s both">
-      <span style="color:rgba(255,255,255,.93)">양치의 </span>
-      <span style="background:linear-gradient(135deg,#00D4AA 0%,#00E4BB 50%,#00B894 100%);background-size:200% 200%;animation:gradientShift 4s ease infinite;-webkit-background-clip:text;-webkit-text-fill-color:transparent">상식</span>
-      <span style="color:rgba(255,255,255,.93)">을</span>
-      <br>
-      <span style="color:rgba(255,255,255,.93)">바꾸다.</span>
+    <h1 class="hero-title">
+      <span style="color:var(--text-1)">식사 후 60초,</span><br>
+      <span style="background:linear-gradient(135deg,#00D4AA 0%,#00E4BB 50%,#00B894 100%);background-size:200% 200%;animation:gradientShift 4s ease infinite;-webkit-background-clip:text;-webkit-text-fill-color:transparent">구강케어 루틴</span><span style="color:var(--text-1)">.</span>
     </h1>
-
-    <p style="font-size:clamp(15px,2.5vw,18px);line-height:1.8;color:rgba(255,255,255,.35);max-width:420px;margin:0 0 48px;font-weight:400;animation:fadeUp .8s ease-out .6s both">
-      500년간 변하지 않은 칫솔의 형태를<br>4cm로 재설계했습니다.
+    <p class="hero-sub">
+      외출에서도, 자리에서도, 수시로도.<br>
+      치과의사가 설계한 하루 구강케어를<br>
+      하나의 키트에 담았습니다.
     </p>
-
     <div class="hero-buttons">
       <a href="#register" class="btn-primary">출시 알림 받기</a>
-      <a href="#product" class="btn-secondary">자세히 보기</a>
+      <a href="#products" class="btn-secondary">제품 보기</a>
     </div>
   </div>
-
-  <!-- Stats -->
   <div class="stats-row">
     <div class="stat-item">
-      <div style="font-size:clamp(26px,4vw,34px);font-weight:700;letter-spacing:-1.5px;color:#00D4AA;margin-bottom:6px">4cm</div>
-      <div style="font-size:13px;color:rgba(255,255,255,.3)">올인원 구강케어</div>
+      <div class="stat-val" style="color:var(--mint)">3 in 1</div>
+      <div class="stat-desc">올인원 구강케어</div>
     </div>
     <div class="stat-item">
-      <div style="font-size:clamp(26px,4vw,34px);font-weight:700;letter-spacing:-1.5px;color:rgba(255,255,255,.88);margin-bottom:6px">90%</div>
-      <div style="font-size:13px;color:rgba(255,255,255,.3)">플라스틱 절감</div>
+      <div class="stat-val">60초</div>
+      <div class="stat-desc">구강케어 완성</div>
     </div>
     <div class="stat-item">
-      <div style="font-size:clamp(26px,4vw,34px);font-weight:700;letter-spacing:-1.5px;color:rgba(255,255,255,.88);margin-bottom:6px">2인</div>
-      <div style="font-size:13px;color:rgba(255,255,255,.3)">치과의사 설계팀</div>
+      <div class="stat-val">2인</div>
+      <div class="stat-desc">치과의사 설계팀</div>
     </div>
   </div>
 </section>
 
 <!-- PROBLEM -->
-<section class="section-pad" style="padding:160px 48px;position:relative">
+<section class="section-pad" style="position:relative">
   <div class="section-divider" style="position:absolute;top:0;left:0;right:0"></div>
-  <div style="max-width:900px;margin:0 auto">
-    <div class="fade-in">
-      <p class="section-label">PROBLEM</p>
-    </div>
+  <div style="max-width:1000px;margin:0 auto">
+    <div class="fade-in"><p class="section-label">PROBLEM</p></div>
     <div class="fade-in" data-delay="100">
-      <h2 style="font-size:clamp(26px,5vw,52px);font-weight:700;line-height:1.2;letter-spacing:-1.5px;color:rgba(255,255,255,.9);margin-bottom:80px">
-        식사 후 양치,<br>
-        <span style="color:rgba(255,255,255,.25)">하고 싶어도 할 수 없었던 순간.</span>
+      <h2 style="font-size:clamp(26px,5vw,52px);font-weight:700;line-height:1.2;letter-spacing:-1.5px;color:var(--text-1);margin-bottom:80px">
+        식사 후 양치,<br><span style="color:rgba(255,255,255,.25)">하고 싶어도 할 수 없었던 순간.</span>
       </h2>
     </div>
     <div class="problem-grid">
       <div class="fade-in" data-delay="100">
         <div class="problem-card">
-          <div style="font-size:36px;font-weight:700;letter-spacing:-1px;color:rgba(255,255,255,.12);margin-bottom:20px">28.9%</div>
-          <div style="font-size:16px;font-weight:600;color:rgba(255,255,255,.85);margin-bottom:12px">양치 미실천</div>
-          <div style="font-size:14px;color:rgba(255,255,255,.35);line-height:1.7">성인의 점심 식사 후<br>칫솔질 미실천율.<br>외출·이동 중은 더 높음.</div>
+          <div class="problem-num">28.9%</div>
+          <div class="problem-title">양치 미실천</div>
+          <div class="problem-text">성인의 점심 식사 후<br>칫솔질 미실천율.<br>외출·이동 중은 더 높음.</div>
         </div>
       </div>
       <div class="fade-in" data-delay="220">
         <div class="problem-card">
-          <div style="font-size:36px;font-weight:700;letter-spacing:-1px;color:rgba(255,255,255,.12);margin-bottom:20px">18cm</div>
-          <div style="font-size:16px;font-weight:600;color:rgba(255,255,255,.85);margin-bottom:12px">기존 칫솔</div>
-          <div style="font-size:14px;color:rgba(255,255,255,.35);line-height:1.7">주머니에 넣을 수 없는 크기.<br>치약까지 따로 챙겨야 하는<br>번거로움.</div>
+          <div class="problem-num">18cm</div>
+          <div class="problem-title">기존 칫솔</div>
+          <div class="problem-text">주머니에 넣을 수 없는 크기.<br>치약까지 따로 챙겨야 하는<br>번거로움.</div>
         </div>
       </div>
       <div class="fade-in" data-delay="340">
         <div class="problem-card">
-          <div style="font-size:36px;font-weight:700;letter-spacing:-1px;color:rgba(255,255,255,.12);margin-bottom:20px">100ml+</div>
-          <div style="font-size:16px;font-weight:600;color:rgba(255,255,255,.85);margin-bottom:12px">기존 가글</div>
-          <div style="font-size:14px;color:rgba(255,255,255,.35);line-height:1.7">부피가 크고<br>뚜껑 개봉이 번거롭고<br>흘릴 위험까지.</div>
+          <div class="problem-num">100ml+</div>
+          <div class="problem-title">기존 가글</div>
+          <div class="problem-text">부피가 크고<br>뚜껑 개봉이 번거롭고<br>흘릴 위험까지.</div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SOLUTION -->
-<section id="product" class="section-pad" style="padding:160px 48px;position:relative">
+<!-- PRODUCTS -->
+<section id="products" class="section-pad" style="position:relative">
   <div class="section-divider" style="position:absolute;top:0;left:0;right:0"></div>
-  <div style="max-width:900px;margin:0 auto">
-    <div class="fade-in">
-      <p class="section-label">SOLUTION</p>
-    </div>
-    <div class="fade-in" data-delay="100">
-      <h2 style="font-size:clamp(30px,6vw,64px);font-weight:800;line-height:1.1;letter-spacing:-2px;margin-bottom:16px">
-        <span style="color:#00D4AA">4cm.</span><br>
-        <span style="color:rgba(255,255,255,.9)">주머니에 넣는 칫솔.</span>
-      </h2>
-    </div>
-    <div class="fade-in" data-delay="200">
-      <p style="font-size:clamp(15px,2.5vw,17px);line-height:1.8;color:rgba(255,255,255,.35);max-width:480px;margin-bottom:80px">
-        손가락에 끼우는 초소형 핑거칫솔에<br>가루치약까지 일체형으로. 물만 있으면 됩니다.
-      </p>
-    </div>
-
-    <div class="solution-grid">
-      <div class="fade-in" data-delay="150">
-        <div class="solution-card">
-          <div style="width:100%;height:160px;border-radius:12px;margin-bottom:32px;background:linear-gradient(135deg,rgba(0,212,170,.03) 0%,rgba(0,212,170,.08) 100%);border:1px solid rgba(0,212,170,.06);display:flex;align-items:center;justify-content:center">
-            <span style="font-size:14px;color:rgba(0,212,170,.3);font-weight:500">제품 이미지 준비 중</span>
-          </div>
-          <div style="font-size:13px;color:#00D4AA;font-weight:500;margin-bottom:10px">핑거칫솔</div>
-          <div style="font-size:22px;font-weight:700;color:rgba(255,255,255,.9);margin-bottom:16px;letter-spacing:-.5px">가루치약 일체형</div>
-          <div style="font-size:14px;color:rgba(255,255,255,.35);line-height:1.8">
-            PP 골격 + TPE 오버몰딩 구조.<br>
-            말랑한 소재가 손가락에 밀착되고,<br>
-            미세모가 치아 사이를 정밀하게 세정합니다.
-          </div>
-        </div>
+  <div style="max-width:1000px;margin:0 auto">
+    <div class="products-header">
+      <div class="fade-in"><p class="section-label">PRODUCTS</p></div>
+      <div class="fade-in" data-delay="100">
+        <h2 style="font-size:clamp(30px,6vw,56px);font-weight:800;line-height:1.1;letter-spacing:-2px;margin-bottom:16px">
+          <span style="color:var(--text-1)">하루의 모든 순간을</span><br>
+          <span style="color:var(--mint)">설계했습니다.</span>
+        </h2>
       </div>
-      <div class="fade-in" data-delay="250">
-        <div class="solution-card">
-          <div style="width:100%;height:160px;border-radius:12px;margin-bottom:32px;background:linear-gradient(135deg,rgba(0,212,170,.03) 0%,rgba(0,212,170,.08) 100%);border:1px solid rgba(0,212,170,.06);display:flex;align-items:center;justify-content:center">
-            <span style="font-size:14px;color:rgba(0,212,170,.3);font-weight:500">제품 이미지 준비 중</span>
-          </div>
-          <div style="font-size:13px;color:#00D4AA;font-weight:500;margin-bottom:10px">가글</div>
-          <div style="font-size:22px;font-weight:700;color:rgba(255,255,255,.9);margin-bottom:16px;letter-spacing:-.5px">스냅오프 앰플</div>
-          <div style="font-size:14px;color:rgba(255,255,255,.35);line-height:1.8">
-            꺾어서 여는 1회용 앰플 가글.<br>
-            한 손으로 개봉, 정량 사용.<br>
-            무알코올 CPC 항균으로 수술 후에도 안전합니다.
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="fade-in">
-      <div style="text-align:center;padding:20px 0">
-        <p style="font-size:clamp(18px,3vw,28px);font-weight:600;line-height:1.5;color:rgba(255,255,255,.7);letter-spacing:-.5px">
-          "기존 대비 플라스틱 사용량 <span style="color:#00D4AA">90% 절감</span>.<br>
-          쓰고 버리는 것도, 지구를 생각하면서."
+      <div class="fade-in" data-delay="200">
+        <p style="font-size:clamp(15px,2.5vw,17px);line-height:1.8;color:var(--text-2);max-width:460px">
+          외출에는 MannerPack, 자리에서는 MannerQuick,<br>수시로는 MannerTap. 끊이지 않는 구강케어.
         </p>
+      </div>
+    </div>
+
+    <div class="product-grid">
+      <div class="fade-in" data-delay="100">
+        <div class="product-card">
+          <div class="product-visual pv-1">
+            <img src="mannerpack.jpeg" alt="MannerPack" style="width:100%;height:100%;object-fit:cover;border-radius:14px">
+          </div>
+          <div class="product-tag pt-1">MANNERPACK</div>
+          <div class="product-name">외출용 올인원 키트</div>
+          <div class="product-oneliner">접이식 칫솔 + 치실 + 포션 가글<br>주머니에 넣고, 식후 60초 완성</div>
+          <ul class="product-specs">
+            <li>자일리톨 + HA + 불소 가루치약 코팅</li>
+            <li>헤드 15도 오프셋, 임상 각도 자동 구현</li>
+            <li>3가지 컬러로 향/강도 구분</li>
+            <li>1회용 위생 구조, 필로우박스 포장</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="fade-in" data-delay="220">
+        <div class="product-card">
+          <div class="product-visual pv-2">
+            <img src="mannerquick.png" alt="MannerQuick" style="width:100%;height:100%;object-fit:cover;border-radius:14px">
+          </div>
+          <div class="product-tag pt-2">MANNERQUICK</div>
+          <div class="product-name">데스크 미니 가글</div>
+          <div class="product-oneliner">28ml 미니어처 저그 디자인<br>식후 한 번, 간결한 마무리</div>
+          <ul class="product-specs">
+            <li>CPC 기반 무알코올 항균 가글</li>
+            <li>1병으로 2~3회 사용</li>
+            <li>투명 PP / 트위스트캡</li>
+            <li>Mint / Citrus / Ocean 3종</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="fade-in" data-delay="340">
+        <div class="product-card">
+          <div class="product-visual pv-3">
+            <img src="mannertap.png" alt="MannerTap" style="width:100%;height:100%;object-fit:cover;border-radius:14px">
+          </div>
+          <div class="product-tag pt-3">MANNERTAP</div>
+          <div class="product-name">자일리톨 디스펜서 틴</div>
+          <div class="product-oneliner">엄지 하나로 여는 슬라이드 오픈<br>책상 위 상비 구취 관리</div>
+          <ul class="product-specs">
+            <li>알루미늄 바디 + 투명 윈도우</li>
+            <li>자일리톨 100% 무설탕 65g</li>
+            <li>약 40~50알 수납</li>
+            <li>MannerTap 로고 각인</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOX COMPOSITION -->
+<section class="section-pad" style="position:relative">
+  <div class="section-divider" style="position:absolute;top:0;left:0;right:0"></div>
+  <div style="max-width:1000px;margin:0 auto">
+    <div class="fade-in" style="text-align:center;margin-bottom:48px">
+      <p class="section-label">1인 1박스 구성</p>
+      <h2 style="font-size:clamp(24px,4vw,40px);font-weight:700;letter-spacing:-1.5px;color:var(--text-1)">이렇게 구성됩니다.</h2>
+    </div>
+    <div class="fade-in" data-delay="150">
+      <div class="box-bar">
+        <div class="box-cell">
+          <div class="box-cell-name">MannerPack</div>
+          <div class="box-cell-qty">x 6</div>
+          <div class="box-cell-desc">외근 / 미팅 / 외식 시<br>1개씩 휴대</div>
+        </div>
+        <div class="box-cell">
+          <div class="box-cell-name">MannerQuick</div>
+          <div class="box-cell-qty">x 12</div>
+          <div class="box-cell-desc">점심 후 자리에서<br>바로 가글</div>
+        </div>
+        <div class="box-cell">
+          <div class="box-cell-name">MannerTap</div>
+          <div class="box-cell-qty">x 1</div>
+          <div class="box-cell-desc">미팅 전 / 식후<br>수시로</div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- TECH -->
-<section id="tech" class="section-pad" style="padding:160px 48px;position:relative">
+<section id="tech" class="section-pad" style="position:relative">
   <div class="section-divider" style="position:absolute;top:0;left:0;right:0"></div>
   <div style="max-width:900px;margin:0 auto">
-    <div class="fade-in">
-      <p class="section-label">TECHNOLOGY</p>
-    </div>
+    <div class="fade-in"><p class="section-label">TECHNOLOGY</p></div>
     <div class="fade-in" data-delay="100">
-      <h2 style="font-size:clamp(26px,5vw,48px);font-weight:700;line-height:1.2;letter-spacing:-1.5px;color:rgba(255,255,255,.9);margin-bottom:20px">
-        치과보존과 전문의의 처방전을,<br>
-        <span style="color:rgba(255,255,255,.3)">그대로 담았습니다.</span>
+      <h2 style="font-size:clamp(26px,5vw,48px);font-weight:700;line-height:1.2;letter-spacing:-1.5px;color:var(--text-1);margin-bottom:20px">
+        치과보존과 전문의의 처방전을,<br><span style="color:rgba(255,255,255,.3)">그대로 담았습니다.</span>
       </h2>
     </div>
     <div class="fade-in" data-delay="150">
-      <p style="font-size:clamp(14px,2vw,16px);line-height:1.8;color:rgba(255,255,255,.35);max-width:500px;margin-bottom:72px">
-        법랑질 재광화, 미세 구조에 대한 전문성이<br>가루치약 성분 하나하나에 반영되어 있습니다.
+      <p style="font-size:clamp(14px,2vw,16px);line-height:1.8;color:var(--text-2);max-width:500px;margin-bottom:72px">
+        법랑질 재광화, 미세 구조에 대한 전문성이<br>성분 하나하나에 반영되어 있습니다.
       </p>
     </div>
-
-    <div style="display:flex;flex-direction:column;gap:0">
-      <div class="fade-in" data-delay="100">
-        <div class="tech-row">
-          <div class="tech-label">
-            <div style="font-size:20px;font-weight:700;color:rgba(255,255,255,.9);margin-bottom:4px">자일리톨</div>
-            <div style="font-size:12px;color:rgba(255,255,255,.2)">Xylitol</div>
-          </div>
-          <div style="font-size:15px;color:rgba(255,255,255,.4);line-height:1.8">뮤탄스균의 대사를 차단하고 타액 분비를 촉진합니다. 충치 억제의 가장 신뢰받는 성분.</div>
+    <div class="fade-in" data-delay="100">
+      <div class="tech-row">
+        <div class="tech-label">
+          <div class="tech-name">자일리톨</div>
+          <div class="tech-en">Xylitol</div>
         </div>
+        <div class="tech-desc">뮤탄스균의 대사를 차단하고 타액 분비를 촉진합니다. 충치 억제의 가장 신뢰받는 성분.</div>
       </div>
-      <div class="fade-in" data-delay="200">
-        <div class="tech-row">
-          <div class="tech-label">
-            <div style="font-size:20px;font-weight:700;color:rgba(255,255,255,.9);margin-bottom:4px">하이드록시아파타이트</div>
-            <div style="font-size:12px;color:rgba(255,255,255,.2)">Hydroxyapatite</div>
-          </div>
-          <div style="font-size:15px;color:rgba(255,255,255,.4);line-height:1.8">치아 미네랄 성분과 동일한 구조. 마모된 법랑질을 재광화하여 치아를 근본적으로 보호합니다.</div>
+    </div>
+    <div class="fade-in" data-delay="200">
+      <div class="tech-row">
+        <div class="tech-label">
+          <div class="tech-name">하이드록시아파타이트</div>
+          <div class="tech-en">Hydroxyapatite</div>
         </div>
+        <div class="tech-desc">치아 미네랄 성분과 동일한 구조. 마모된 법랑질을 재광화하여 치아를 근본적으로 보호합니다.</div>
       </div>
-      <div class="fade-in" data-delay="300">
-        <div class="tech-row">
-          <div class="tech-label">
-            <div style="font-size:20px;font-weight:700;color:rgba(255,255,255,.9);margin-bottom:4px">CPC</div>
-            <div style="font-size:12px;color:rgba(255,255,255,.2)">Cetylpyridinium Chloride</div>
-          </div>
-          <div style="font-size:15px;color:rgba(255,255,255,.4);line-height:1.8">무알코올 항균 가글의 핵심 성분. 구취를 제거하고 구강 내 유해균을 억제합니다. 임플란트 수술 후에도 사용 가능.</div>
+    </div>
+    <div class="fade-in" data-delay="300">
+      <div class="tech-row" style="border-bottom:none">
+        <div class="tech-label">
+          <div class="tech-name">CPC</div>
+          <div class="tech-en">Cetylpyridinium Chloride</div>
         </div>
+        <div class="tech-desc">무알코올 항균 가글의 핵심 성분. 구취를 제거하고 구강 내 유해균을 억제합니다.</div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- TEAM -->
-<section id="team" class="section-pad" style="padding:160px 48px;position:relative">
+<section id="team" class="section-pad" style="position:relative">
   <div class="section-divider" style="position:absolute;top:0;left:0;right:0"></div>
   <div style="max-width:900px;margin:0 auto">
-    <div class="fade-in">
-      <p class="section-label">TEAM</p>
-    </div>
+    <div class="fade-in"><p class="section-label">TEAM</p></div>
     <div class="fade-in" data-delay="100">
-      <h2 style="font-size:clamp(26px,5vw,48px);font-weight:700;line-height:1.2;letter-spacing:-1.5px;color:rgba(255,255,255,.9);margin-bottom:20px">
-        치과의사 중 상위 8%,<br>
-        <span style="color:#00D4AA">치과보존과 전문의</span><span style="color:rgba(255,255,255,.3)">가 만듭니다.</span>
+      <h2 style="font-size:clamp(26px,5vw,48px);font-weight:700;line-height:1.2;letter-spacing:-1.5px;color:var(--text-1);margin-bottom:20px">
+        치과의사가<br><span style="color:var(--mint)">직접 만듭니다.</span>
       </h2>
     </div>
     <div class="fade-in" data-delay="150">
-      <p style="font-size:clamp(14px,2vw,16px);line-height:1.8;color:rgba(255,255,255,.35);max-width:500px;margin-bottom:72px">
+      <p style="font-size:clamp(14px,2vw,16px);line-height:1.8;color:var(--text-2);max-width:500px;margin-bottom:72px">
         자연치아를 살리는 전문가로서,<br>
         일상 속 구강 관리의 부재가 치아 상실로 이어지는<br>
         임상 현장의 문제를 해결하고자 시작했습니다.
       </p>
     </div>
-
     <div class="team-grid">
       <div class="fade-in" data-delay="200">
         <div class="team-card">
-          <div style="font-size:12px;color:#00D4AA;font-weight:500;margin-bottom:16px;letter-spacing:1px">대표</div>
-          <div style="font-size:24px;font-weight:700;color:rgba(255,255,255,.9);margin-bottom:8px">맹황재</div>
-          <div style="font-size:14px;color:rgba(255,255,255,.3);margin-bottom:24px">치과보존과 전문의</div>
-          <div style="width:32px;height:1px;background:rgba(255,255,255,.1);margin-bottom:24px"></div>
-          <div style="font-size:14px;color:rgba(255,255,255,.4);line-height:1.8">
-            솔 배열·모 경도 최적화<br>
-            가루치약 성분 설계<br>
-            법랑질 재광화 전문성
-          </div>
+          <div class="team-role">대표</div>
+          <div class="team-name">맹황재</div>
+          <div class="team-title">치과보존과 전문의</div>
+          <div class="team-divider"></div>
+          <div class="team-desc">솔 배열 / 모 경도 최적화<br>가루치약 성분 설계<br>법랑질 재광화 전문성</div>
         </div>
       </div>
       <div class="fade-in" data-delay="300">
         <div class="team-card">
-          <div style="font-size:12px;color:#00D4AA;font-weight:500;margin-bottom:16px;letter-spacing:1px">공동창업자</div>
-          <div style="font-size:24px;font-weight:700;color:rgba(255,255,255,.9);margin-bottom:8px">조훈희</div>
-          <div style="font-size:14px;color:rgba(255,255,255,.3);margin-bottom:24px">치과의사</div>
-          <div style="width:32px;height:1px;background:rgba(255,255,255,.1);margin-bottom:24px"></div>
-          <div style="font-size:14px;color:rgba(255,255,255,.4);line-height:1.8">
-            사업기획 · 전략 수립<br>
-            디자인 · 영상 콘텐츠 제작<br>
-            온라인 채널 운영
-          </div>
+          <div class="team-role">공동창업자</div>
+          <div class="team-name">조훈희</div>
+          <div class="team-title">치과의사</div>
+          <div class="team-divider"></div>
+          <div class="team-desc">사업기획 / 전략 수립<br>디자인 / 영상 콘텐츠 제작<br>온라인 채널 운영</div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- REGISTER -->
-<section id="register" class="section-pad" style="padding:160px 48px 120px;position:relative">
+<!-- CTA -->
+<section id="register" class="section-pad" style="position:relative;padding-bottom:120px">
   <div class="section-divider" style="position:absolute;top:0;left:0;right:0"></div>
   <div style="position:absolute;bottom:10%;left:50%;transform:translateX(-50%);width:50%;height:50%;background:radial-gradient(ellipse,rgba(0,212,170,.04) 0%,transparent 70%);pointer-events:none"></div>
   <div style="max-width:600px;margin:0 auto;text-align:center">
     <div class="fade-in">
-      <h2 style="font-size:clamp(26px,5vw,48px);font-weight:700;line-height:1.2;letter-spacing:-1.5px;color:rgba(255,255,255,.9);margin-bottom:20px">
-        가장 먼저 만나보세요.
-      </h2>
+      <h2 style="font-size:clamp(26px,5vw,48px);font-weight:700;line-height:1.2;letter-spacing:-1.5px;color:var(--text-1);margin-bottom:20px">가장 먼저 만나보세요.</h2>
     </div>
     <div class="fade-in" data-delay="100">
-      <p style="font-size:16px;color:rgba(255,255,255,.35);line-height:1.8;margin-bottom:48px">
-        출시 소식과 얼리버드 혜택을 가장 먼저 전해드립니다.
-      </p>
+      <p style="font-size:16px;color:var(--text-2);line-height:1.8;margin-bottom:48px">출시 소식과 얼리버드 혜택을 가장 먼저 전해드립니다.</p>
     </div>
     <div class="fade-in" data-delay="200">
       <div id="form-area" class="register-form">
@@ -393,7 +455,7 @@ input[type="email"]::placeholder{color:rgba(255,255,255,.2)}
         <button class="btn-primary" onclick="submitEmail()">알림 받기</button>
       </div>
       <div id="success-msg" style="display:none;padding:20px 32px;background:rgba(0,212,170,.08);border:1px solid rgba(0,212,170,.15);border-radius:16px">
-        <span style="font-size:15px;color:#00D4AA;font-weight:500">감사합니다. 출시 소식을 가장 먼저 전해드릴게요.</span>
+        <span style="font-size:15px;color:var(--mint);font-weight:500">감사합니다. 출시 소식을 가장 먼저 전해드릴게요.</span>
       </div>
     </div>
   </div>
@@ -401,12 +463,11 @@ input[type="email"]::placeholder{color:rgba(255,255,255,.2)}
 
 <!-- FOOTER -->
 <footer class="site-footer">
-  <div style="font-size:14px;color:rgba(255,255,255,.2)">© 2026 DentiCell. All rights reserved.</div>
-  <div style="font-size:13px;color:rgba(255,255,255,.15)">치과보존과 전문의가 설계한 초소형 구강케어</div>
+  <div style="font-size:14px;color:rgba(255,255,255,.2)">© 2026 MannerCell. All rights reserved.</div>
+  <div style="font-size:13px;color:rgba(255,255,255,.15)">Dental-Driven Oral Care Brand</div>
 </footer>
 
 <script>
-// Scroll fade-in
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -416,10 +477,8 @@ const observer = new IntersectionObserver((entries) => {
     }
   });
 }, { threshold: 0.1 });
-
 document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
-// Email submit
 function submitEmail() {
   const email = document.getElementById('email-input').value;
   if (email && email.includes('@')) {
